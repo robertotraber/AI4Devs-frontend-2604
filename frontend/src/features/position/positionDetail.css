@@ -1,0 +1,34 @@
+/* Altura mínima de la zona de drop para poder soltar en columnas vacías. */
+.kanban-column-list {
+    min-height: 8rem;
+    list-style: none;
+}
+
+/* Feedback visual del destino durante el arrastre (borde, no solo color,
+   para no depender únicamente del contraste cromático). */
+.kanban-column--over {
+    border-color: #0d6efd !important;
+    border-width: 2px !important;
+    background-color: #e7f1ff !important;
+}
+
+.candidate-card {
+    cursor: grab;
+    touch-action: none; /* requerido por dnd-kit para drag táctil */
+}
+
+.candidate-card--dragging {
+    opacity: 0.85;
+    z-index: 10;
+    position: relative;
+    cursor: grabbing;
+}
+
+/* R17: sin animaciones para quien pide movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+    .kanban-column,
+    .candidate-card {
+        transition: none !important;
+        animation: none !important;
+    }
+}
